@@ -1,11 +1,16 @@
 import logging
 import os
 
-from from_root import from_root
-
 from src.constant.training_pipeline import ARTIFACT_DIR, LOG_DIR, LOG_FILE, PIPELINE_NAME
 
-logs_path = os.path.join(from_root(), PIPELINE_NAME, ARTIFACT_DIR, LOG_DIR)
+try:
+    from from_root import from_root
+    root_dir = from_root()
+except Exception:
+    # Safe relative directory fallback
+    root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+logs_path = os.path.join(root_dir, PIPELINE_NAME, ARTIFACT_DIR, LOG_DIR)
 
 os.makedirs(logs_path, exist_ok=True)
 
